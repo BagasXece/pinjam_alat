@@ -2,15 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../blocs/kategori/kategori_bloc.dart';
 import '../../blocs/kategori/kategori_event.dart';
-import '../../blocs/kategori/kategori_state.dart';class AdminKategoriPage extends StatefulWidget {
-  const AdminKategoriPage({super.key});  @override
+import '../../blocs/kategori/kategori_state.dart';
+
+class AdminKategoriPage extends StatefulWidget {
+  const AdminKategoriPage({super.key});
+  @override
   State<AdminKategoriPage> createState() => _AdminKategoriPageState();
-}class _AdminKategoriPageState extends State<AdminKategoriPage> {
+}
+
+class _AdminKategoriPageState extends State<AdminKategoriPage> {
   @override
   void initState() {
     super.initState();
     context.read<KategoriBloc>().add(LoadKategori());
-  }  @override
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
@@ -83,11 +90,13 @@ import '../../blocs/kategori/kategori_state.dart';class AdminKategoriPage extend
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showKategoriForm(context),
-        child: const Icon(Icons.add_to_photos),
         tooltip: "Tambah Kategori Inti",
+        child: const Icon(Icons.add_to_photos),
       ),
     );
-  }  void _showKategoriForm(BuildContext context) {
+  }
+
+  void _showKategoriForm(BuildContext context) {
     String nama = '';
     showDialog(
       context: context,
@@ -114,7 +123,9 @@ import '../../blocs/kategori/kategori_state.dart';class AdminKategoriPage extend
         ],
       ),
     );
-  }  void _showSubKategoriForm(BuildContext context, String kategoriId) {
+  }
+
+  void _showSubKategoriForm(BuildContext context, String kategoriId) {
     String nama = '';
     showDialog(
       context: context,
@@ -143,7 +154,9 @@ import '../../blocs/kategori/kategori_state.dart';class AdminKategoriPage extend
         ],
       ),
     );
-  }  void _confirmDelete(BuildContext context, String id) {
+  }
+
+  void _confirmDelete(BuildContext context, String id) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(

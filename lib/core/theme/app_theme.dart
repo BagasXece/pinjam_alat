@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';class AppTheme {
+import 'package:google_fonts/google_fonts.dart';
+
+class AppTheme {
   // Palet Warna
   static const Color primaryColor = Color(0xFF1E3A8A); // Deep Blue
   static const Color secondaryColor = Color(0xFF64748B); // Slate Gray
   static const Color backgroundColor = Color(0xFFF8FAFC); // Very Light Gray
-  static const Color surfaceColor = Color(0xFFFFFFFF); // White  static const Color textHighEmphasis = Color(0xFF0F172A);
+  static const Color surfaceColor = Color(0xFFFFFFFF); // White
+  static const Color textHighEmphasis = Color(0xFF0F172A);
   static const Color textMediumEmphasis = Color(0xFF475569);
-  static const Color textLowEmphasis = Color(0xFF94A3B8);  static const Color successColor = Color(0xFF10B981);
+  static const Color textLowEmphasis = Color(0xFF94A3B8);
+  static const Color successColor = Color(0xFF10B981);
   static const Color warningColor = Color(0xFFF59E0B);
   static const Color errorColor = Color(0xFFEF4444);
-  static const Color infoColor = Color(0xFF0EA5E9);  static ThemeData get lightTheme {
+  static const Color infoColor = Color(0xFF0EA5E9);
+
+  static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: const ColorScheme.light(

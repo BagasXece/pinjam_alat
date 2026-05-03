@@ -1,8 +1,12 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../models/peminjaman.dart';class PetugasRepository {
+import '../models/peminjaman.dart';
+
+class PetugasRepository {
   final SupabaseClient _supabaseClient;
-  static const String tablePeminjaman = 'peminjaman';  PetugasRepository({SupabaseClient? supabaseClient})
-    : _supabaseClient = supabaseClient ?? Supabase.instance.client;  Future<List<Peminjaman>> getPendingPeminjaman() async {
+  static const String tablePeminjaman = 'peminjaman';
+  PetugasRepository({SupabaseClient? supabaseClient})
+    : _supabaseClient = supabaseClient ?? Supabase.instance.client;
+  Future<List<Peminjaman>> getPendingPeminjaman() async {
     try {
       final response = await _supabaseClient
           .from(tablePeminjaman)
@@ -19,7 +23,9 @@ import '../models/peminjaman.dart';class PetugasRepository {
     } catch (e) {
       throw Exception('Gagal mengambil daftar peminjaman: \${e.toString()}');
     }
-  }  Future<List<Peminjaman>> getRiwayatPeminjaman() async {
+  }
+
+  Future<List<Peminjaman>> getRiwayatPeminjaman() async {
     try {
       final response = await _supabaseClient
           .from(tablePeminjaman)
@@ -32,7 +38,9 @@ import '../models/peminjaman.dart';class PetugasRepository {
     } catch (e) {
       throw Exception('Gagal mengambil riwayat peminjaman: \${e.toString()}');
     }
-  }  Future<void> updateStatus(
+  }
+
+  Future<void> updateStatus(
     String peminjamanId,
     String currentExpectedStatus,
     String nextStatus,
@@ -48,8 +56,9 @@ import '../models/peminjaman.dart';class PetugasRepository {
           'peminjaman-approve-reject',
           body: {'peminjaman_id': peminjamanId, 'action': actionStr},
         );
-        if (response.status != 200)
+        if (response.status != 200) {
           throw Exception(response.data['error'] ?? 'Failed Approve/Reject');
+        }
       } else if (currentExpectedStatus == 'disetujui' &&
           nextStatus == 'dipinjam') {
         // Handover
@@ -57,8 +66,9 @@ import '../models/peminjaman.dart';class PetugasRepository {
           'peminjaman-process-return',
           body: {'peminjaman_id': peminjamanId, 'trigger': 'HANDOVER_PETUGAS'},
         );
-        if (response.status != 200)
+        if (response.status != 200) {
           throw Exception(response.data['error'] ?? 'Failed Handover');
+        }
       } else {
         throw Exception(
           "Gagal. Serverless mapping untuk status tidak ditemukan.",
