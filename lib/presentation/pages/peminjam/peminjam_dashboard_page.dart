@@ -5,11 +5,17 @@ import '../../blocs/auth/auth_bloc.dart';
 import '../../blocs/auth/auth_event.dart';
 import '../../blocs/peminjam/peminjam_bloc.dart';
 import '../../blocs/peminjam/peminjam_event.dart';
-import '../../blocs/peminjam/peminjam_state.dart';class PeminjamDashboardPage extends StatefulWidget {
-  const PeminjamDashboardPage({super.key});  @override
+import '../../blocs/peminjam/peminjam_state.dart';
+
+class PeminjamDashboardPage extends StatefulWidget {
+  const PeminjamDashboardPage({super.key});
+  @override
   State<PeminjamDashboardPage> createState() => _PeminjamDashboardPageState();
-}class _PeminjamDashboardPageState extends State<PeminjamDashboardPage> {
-  late final String currentUserId;  @override
+}
+
+class _PeminjamDashboardPageState extends State<PeminjamDashboardPage> {
+  late final String currentUserId;
+  @override
   void initState() {
     super.initState();
     // Diasumsikan AuthBloc telah menverifikasi dan me-login user
@@ -18,7 +24,9 @@ import '../../blocs/peminjam/peminjam_state.dart';class PeminjamDashboardPage ex
       currentUserId = user.id;
       context.read<PeminjamBloc>().add(LoadDashboardPeminjam(currentUserId));
     }
-  }  @override
+  }
+
+  @override
   Widget build(BuildContext context) {
     return DefaultTabController(
       length: 2,
@@ -67,7 +75,9 @@ import '../../blocs/peminjam/peminjam_state.dart';class PeminjamDashboardPage ex
         ),
       ),
     );
-  }  Widget _buildTersediaTab(BuildContext context, PeminjamLoaded state) {
+  }
+
+  Widget _buildTersediaTab(BuildContext context, PeminjamLoaded state) {
     if (state.availableAlat.isEmpty) {
       return const Center(child: Text("Belum ada alat yang tersedia."));
     }
@@ -81,7 +91,7 @@ import '../../blocs/peminjam/peminjam_state.dart';class PeminjamDashboardPage ex
               alat.namaAlat,
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
-            subtitle: Text(alat.deskripsi),
+            subtitle: Text('Kondisi: \${alat.kondisi}'),
             trailing: ElevatedButton(
               onPressed: () {
                 _confirmPinjam(context, alat.id, alat.namaAlat);
@@ -92,7 +102,9 @@ import '../../blocs/peminjam/peminjam_state.dart';class PeminjamDashboardPage ex
         );
       },
     );
-  }  Widget _buildTransakiTab(BuildContext context, PeminjamLoaded state) {
+  }
+
+  Widget _buildTransakiTab(BuildContext context, PeminjamLoaded state) {
     if (state.myPeminjaman.isEmpty) {
       return const Center(
         child: Text("Anda belum memiliki riwayat peminjaman."),
@@ -102,7 +114,8 @@ import '../../blocs/peminjam/peminjam_state.dart';class PeminjamDashboardPage ex
       itemCount: state.myPeminjaman.length,
       itemBuilder: (context, index) {
         final trans = state.myPeminjaman[index];
-        final isDipinjam = trans.status == 'dipinjam';        return Card(
+        final isDipinjam = trans.status == 'dipinjam';
+        return Card(
           child: ListTile(
             title: Text(
               trans.namaAlat.isNotEmpty
@@ -134,7 +147,9 @@ import '../../blocs/peminjam/peminjam_state.dart';class PeminjamDashboardPage ex
         );
       },
     );
-  }  void _confirmPinjam(BuildContext context, String alatId, String namaAlat) {
+  }
+
+  void _confirmPinjam(BuildContext context, String alatId, String namaAlat) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -160,7 +175,9 @@ import '../../blocs/peminjam/peminjam_state.dart';class PeminjamDashboardPage ex
         ],
       ),
     );
-  }  void _confirmKembali(BuildContext context, String pmjId, String namaAlat) {
+  }
+
+  void _confirmKembali(BuildContext context, String pmjId, String namaAlat) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(

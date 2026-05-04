@@ -3,36 +3,39 @@ import '../models/peminjaman.dart';
 
 class PetugasRepository {
   final SupabaseClient _supabaseClient;
-  static const String tablePeminjaman = 'peminjaman';
+
   PetugasRepository({SupabaseClient? supabaseClient})
     : _supabaseClient = supabaseClient ?? Supabase.instance.client;
+
   Future<List<Peminjaman>> getPendingPeminjaman() async {
     try {
       final response = await _supabaseClient
-          .from(tablePeminjaman)
-          .select('*, alat(nama_alat), profiles(email)')
-          .inFilter('status', [
+          .from('v_peminjaman_aktif_detail')
+          .select()
+          .inFilter('status_peminjaman', [
             'diajukan',
             'disetujui',
             'dipinjam',
           ]) // Actionable status oleh petugas
-          .order('tanggal_pinjam', ascending: false);
+          .order('tanggal_pengajuan', ascending: false);
       return (response as List<dynamic>)
           .map((data) => Peminjaman.fromJson(data as Map<String, dynamic>))
           .toList();
     } catch (e) {
-      throw Exception('Gagal mengambil daftar peminjaman: \${e.toString()}');
+      throw Exception('Gagal mengambil daftar peminjaman: ${e.toString()}');
     }
   }
 
   Future<List<Peminjaman>> getRiwayatPeminjaman() async {
     try {
-      final response = await _supabaseClient
-          .from(tablePeminjaman)
-          .select('*, alat(nama_alat), profiles(email)')
+      // Let's rewrite it to use direct query for safety so we get ALL history
+      final historyResponse = await _supabaseClient
+          .from('peminjaman')
+          .select('*, app_users(email), peminjaman_item(alat_id, alat(nama))')
           .inFilter('status', ['dikembalikan', 'ditolak'])
-          .order('tanggal_kembali', ascending: false);
-      return (response as List<dynamic>)
+          .order('updated_at', ascending: false);
+
+      return (historyResponse as List<dynamic>)
           .map((data) => Peminjaman.fromJson(data as Map<String, dynamic>))
           .toList();
     } catch (e) {
@@ -75,7 +78,7 @@ class PetugasRepository {
         );
       }
     } catch (e) {
-      throw Exception('Gagal merubah status: ${e.toString()}');
+      throw Exception('Gagal merubah status: \${e.toString()}');
     }
   }
 }

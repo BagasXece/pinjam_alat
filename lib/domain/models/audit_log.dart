@@ -1,41 +1,55 @@
 class AuditLog {
   final String id;
-  final String userId; // User yang bikin aksi
-  final String userRole; // Jabatan ketika aksi
-  final String actionType; // CREATE, UPDATE, DELETE, LOGIN, dll.
-  final String entityType; // alat, peminjaman, kategori, sistem
-  final String entityId; // Id entitas subjek mutasi
+  final String userId;
+  final String userRole;
+  final String actionType;
+  final String entityType;
+  final String entityId;
   final DateTime timestamp;
-  final Map<String, dynamic>? metadata;  AuditLog({
+  final Map<String, dynamic>? metadata;
+
+  AuditLog({
     required this.id,
     required this.userId,
-    required this.userRole,
+    this.userRole = '',
     required this.actionType,
     required this.entityType,
     this.entityId = '',
     required this.timestamp,
     this.metadata,
-  });  factory AuditLog.fromJson(Map<String, dynamic> json) {
+  });
+
+  factory AuditLog.fromJson(Map<String, dynamic> json) {
     return AuditLog(
-      id: json['id'] as String? ?? '',
+      id: json['id_log'] as String? ?? json['id'] as String? ?? '',
       userId: json['user_id'] as String? ?? '',
-      userRole: json['user_role'] as String? ?? '',
-      actionType: json['action_type'] as String? ?? '',
-      entityType: json['entity_type'] as String? ?? '',
-      entityId: json['entity_id'] as String? ?? '',
-      timestamp: json['timestamp'] != null
+      userRole: json['user_role'] as String? ?? '', // Often joined or omitted
+      actionType:
+          json['aksi'] as String? ?? json['action_type'] as String? ?? '',
+      entityType:
+          json['tabel_target'] as String? ??
+          json['entity_type'] as String? ??
+          '',
+      entityId:
+          json['baris_id'] as String? ?? json['entity_id'] as String? ?? '',
+      timestamp: json['waktu'] != null
+          ? DateTime.parse(json['waktu'])
+          : json['timestamp'] != null
           ? DateTime.parse(json['timestamp'])
           : DateTime.now(),
-      metadata: json['metadata'] as Map<String, dynamic>?,
+      metadata:
+          json['detail'] as Map<String, dynamic>? ??
+          json['metadata'] as Map<String, dynamic>?,
     );
-  }  Map<String, dynamic> toJson() {
+  }
+
+  Map<String, dynamic> toJson() {
     return {
       'user_id': userId,
-      'user_role': userRole,
-      'action_type': actionType,
-      'entity_type': entityType,
-      'entity_id': entityId,
-      'metadata': metadata,
+      'aksi': actionType,
+      'tabel_target': entityType,
+      'baris_id': entityId.isNotEmpty ? entityId : null,
+      'detail': metadata ?? {},
     };
   }
 }

@@ -3,16 +3,22 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../blocs/alat/alat_bloc.dart';
 import '../../blocs/alat/alat_event.dart';
 import '../../blocs/alat/alat_state.dart';
-import '../../../../domain/models/alat.dart';class AdminAlatPage extends StatefulWidget {
+import '../../../../domain/models/alat.dart';
+
+class AdminAlatPage extends StatefulWidget {
   const AdminAlatPage({super.key});
   @override
   State<AdminAlatPage> createState() => _AdminAlatPageState();
-}class _AdminAlatPageState extends State<AdminAlatPage> {
+}
+
+class _AdminAlatPageState extends State<AdminAlatPage> {
   @override
   void initState() {
     super.initState();
     context.read<AlatBloc>().add(LoadAlat());
-  }  @override
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
@@ -46,9 +52,9 @@ import '../../../../domain/models/alat.dart';class AdminAlatPage extends Statefu
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     subtitle: Text(
-                      alat.deskripsi.isNotEmpty
-                          ? alat.deskripsi
-                          : 'Tidak ada deskripsi',
+                      alat.kondisi.isNotEmpty
+                          ? alat.kondisi
+                          : 'Tidak ada kondisi',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -65,7 +71,7 @@ import '../../../../domain/models/alat.dart';class AdminAlatPage extends Statefu
                           namaAlat: alat.namaAlat,
                           kategoriId: alat.kategoriId,
                           subkategoriId: alat.subkategoriId,
-                          deskripsi: alat.deskripsi,
+                          kondisi: alat.kondisi,
                           statusAktif: val, // <--- Update value
                         );
                         context.read<AlatBloc>().add(UpdateAlat(updatedAlat));
@@ -87,9 +93,12 @@ import '../../../../domain/models/alat.dart';class AdminAlatPage extends Statefu
         child: const Icon(Icons.add),
       ),
     );
-  }  void _showAlatForm(BuildContext context, Alat? existingAlat) {
+  }
+
+  void _showAlatForm(BuildContext context, Alat? existingAlat) {
     String nama = existingAlat?.namaAlat ?? '';
-    String deskripsi = existingAlat?.deskripsi ?? '';    showModalBottomSheet(
+    String kondisi = existingAlat?.kondisi ?? 'baik';
+    showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       builder: (ctx) {
@@ -118,9 +127,9 @@ import '../../../../domain/models/alat.dart';class AdminAlatPage extends Statefu
               ),
               const SizedBox(height: 8),
               TextFormField(
-                initialValue: deskripsi,
-                decoration: const InputDecoration(labelText: "Deskripsi"),
-                onChanged: (val) => deskripsi = val,
+                initialValue: kondisi,
+                decoration: const InputDecoration(labelText: 'Kondisi ALat'),
+                onChanged: (val) => kondisi = val,
               ),
               const SizedBox(height: 16),
               ElevatedButton(
@@ -131,7 +140,7 @@ import '../../../../domain/models/alat.dart';class AdminAlatPage extends Statefu
                           existingAlat?.id ??
                           '', // kosong akan diinsert db jadi uuid (DB setelan)
                       namaAlat: nama,
-                      deskripsi: deskripsi,
+                      kondisi: kondisi,
                     );
                     if (existingAlat == null) {
                       context.read<AlatBloc>().add(CreateAlat(newAlat));
